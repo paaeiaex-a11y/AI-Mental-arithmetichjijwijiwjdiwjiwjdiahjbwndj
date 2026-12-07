@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>วันพ่อแห่งชาติ 2569 - เกมจับคู่ไพ่นกกระจอกเทิดพระเกียรติ</title>
+    <!-- โหลด Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- โหลดฟอนต์ภาษาไทย Kanit -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- โหลด Tone.js สำหรับสร้างเสียงดนตรีบรรเลงและเอฟเฟกต์ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <style>
+        * {
+            font-family: 'Kanit', sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            /* พื้นหลังโทนสีเหลืองทอง-ฟ้าพาสเทลสดใส */
+            background: linear-gradient(135deg, #FEF08A 0%, #FDE047 35%, #BAE6FD 80%, #7DD3FC 100%);
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* เอฟเฟกต์ Glassmorphic โปร่งแสง */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 2px solid rgba(255, 255, 255, 0.75);
+            box-shadow: 0 12px 32px rgba(180, 130, 10, 0.15), inset 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ปุ่ม Start Game ขนาดใหญ่ ขาวกึ่งโปร่งแสง ยุบตัวเมื่อกด */
+        .btn-start {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            border: 3px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 25px rgba(202, 138, 4, 0.25), inset 0 2px 10px rgba(255, 255, 255, 0.8);
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            text-shadow: 0 2px 6px rgba(161, 98, 7, 0.6);
+        }
+
+        .btn-start:hover {
+            background: rgba(255, 255, 255, 0.65);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 14px 30px rgba(202, 138, 4, 0.35);
+        }
+
+        .btn-start:active {
+            transform: translateY(4px) scale(0.95);
+            box-shadow: 0 4px 10px rgba(202, 138, 4, 0.2);
+        }
+
+        /* ปุ่มตัวช่วยด้านซ้าย */
+        .tool-btn {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+        .tool-btn:active {
+            transform: scale(0.9);
+        }
+
+        /* อนิเมชันลอยเบาๆ */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+
+        /* ปรับแต่ง Scrollbar สำหรับหน้ากติกา */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(217, 119, 6, 0.4);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col justify-between items-center overflow-hidden">
+
+    <!-- พื้นหลังลวดลายแสงทองและเมฆพาสเทลแบบ Vector SVG -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <svg class="w-full h-full opacity-40" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <defs>
+                <radialGradient id="sunGlow" cx="50%" cy="20%" r="60%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+                    <stop offset="50%" stop-color="#FDE047" stop-opacity="0.4"/>
+                    <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+            <circle cx="720" cy="180" r="650" fill="url(#sunGlow)" />
+            <!-- ลายคลื่นเมฆพาสเทลด้านล่าง -->
+            <path d="M0,750 Q360,680 720,760 T1440,730 L1440,900 L0,900 Z" fill="#FFFFFF" opacity="0.45"/>
+            <path d="M0,810 Q480,870 960,790 T1440,830 L1440,900 L0,900 Z" fill="#E0F2FE" opacity="0.6"/>
+        </svg>
+    </div>
+
+    <!-- ปุ่มเปิด/ปิดเสียงดนตรี มุมขวาบนสุด (แสดงตลอด) -->
+    <button id="musicToggleBtn" onclick="toggleMusic()" title="เปิด/ปิดเสียงดนตรี"
+        class="fixed top-3 right-3 z-50 glass-pill w-10 h-10 rounded-full flex items-center justify-center text-amber-700 hover:scale-105 active:scale-95 transition">
+        <span id="musicIcon" class="text-lg">🔇</span>
+    </button>
+
+    <!-- ========================================== -->
+    <!-- 1. หน้าแรก (START SCREEN & HOW TO PLAY)     -->
+    <!-- ========================================== -->
+    <div id="startScreen" class="relative z-20 w-full h-full flex flex-col items-center justify-between p-4 sm:p-6 overflow-y-auto">
+        
+        <!-- ส่วนหัวชื่อเกม -->
+        <div class="text-center mt-2 sm:mt-4 animate-float">
+            <div class="inline-block px-4 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-900 text-xs sm:text-sm font-semibold mb-2 shadow-sm">
+                💛 น้อมรำลึกในพระมหากรุณาธิคุณ รัชกาลที่ ๙ 💛
+            </div>
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-amber-900 drop-shadow-[0_3px_3px_rgba(255,255,255,0.9)] tracking-wide">
+                วันพ่อแห่งชาติ 2569
+            </h1>
+            <p class="text-sm sm:text-lg text-sky-900 font-medium mt-1">
+                เกมจับคู่ไพ่นกกระจอก 3 มิติ • เกษตรทฤษฎีใหม่ ข้าว ปลา ผัก ผลไม้
+            </p>
+        </div>
+
+        <!-- กล่องวิธีการเล่นและเงื่อนไข (Glassmorphic Card) -->
+        <div class="glass-panel w-full max-w-2xl rounded-3xl p-4 sm:p-6 my-3 text-slate-800">
+            <div class="flex items-center justify-center gap-2 mb-3">
+                <span class="text-2xl">📖</span>
+                <h2 class="text-lg sm:text-xl font-bold text-amber-900">กติกาและวิธีการเล่น</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                <!-- กติกา 1 -->
+                <div class="bg-white/60 rounded-2xl p-3 border border-white/80 shadow-sm">
+                    <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
+                        <span>🌾</span> 1. จับคู่ไพ่เปิดโล่ง (สีสว่าง)
+                    </div>
+                    <p class="text-slate-700 leading-relaxed">
+                        ใช้เมาส์คลิก หรือนิ้วแตะเลือกแผ่นป้าย <b>ข้าว ปลา ผัก ผลไม้</b> ที่เหมือนกัน 2 ชิ้น โดยต้องเป็นแผ่น <b>สีสว่าง</b> (ไม่มีแผ่นอื่นทับด้านบน และเปิดว่างด้านซ้ายหรือขวาอย่างน้อย 1 ด้าน)
+                    </p>
+                </div>
+
+                <!-- กติกา 2 -->
+                <div class="bg-white/60 rounded-2xl p-3 border border-white/80 shadow-sm">
+                    <div class="font-bold text-sky-800 mb-1 flex items-center gap-1.5">
+                        <span>❓</span> 2. ตอบคำถามวันพ่อ & รัชกาลที่ 9
+                    </div>
+                    <p class="text-slate-700 leading-relaxed">
+                        เมื่อจับคู่ถูก จะมีคำถามความรู้ปรากฏขึ้น<br>
+                        • ตอบถูก: <span class="text-emerald-600 font-bold">+5 คะแนน</span><br>
+                        • ตอบผิด: <span class="text-rose-600 font-bold">-5 คะแนน</span> | จับคู่ผิด: <span class="text-rose-600 font-bold">-1 คะแนน</span>
+                    </p>
+                </div>
+
+                <!-- กติกา 3 -->
+                <div class="bg-white/60 rounded-2xl p-3 border border-white/80 shadow-sm">
+                    <div class="font-bold text-purple-800 mb-1 flex items-center gap-1.5">
+                        <span>💡</span> 3. ตัวช่วย & เวลา 3 ดาว
+                    </div>
+                    <p class="text-slate-700 leading-relaxed">
+                        • <b>หลอดไฟ (ซ้าย):</b> ใบ้คู่ไพ่ที่กดได้<br>
+                        • <b>ลูกศรไขว้ (ซ้าย):</b> สลับตำแหน่งไพ่เมื่อตัน<br>
+                        • <b>หลอดเวลา (ขวา):</b> ยิ่งเคลียร์ไวยิ่งได้ 3 ดาว!
+                    </p>
+                </div>
+
+                <!-- กติกา 4 -->
+                <div class="bg-white/60 rounded-2xl p-3 border border-white/80 shadow-sm flex flex-col justify-center">
+                    <div class="font-bold text-rose-700 mb-1 flex items-center gap-1.5">
+                        <span>🏆</span> 4. เป้าหมายชัยชนะ
+                    </div>
+                    <p class="text-slate-700 leading-relaxed">
+                        เคลียร์แผ่นป้ายบนกระดานให้หมด หรือตอบคำถามสะสมให้ครบตามเป้าหมายเพื่อรับเกียรติบัตร 3 ดาว!
+                    </p>
+                </div>
+            </div>
+
+            <!-- ข้อความบอกเงื่อนไขสีแดงชมพูอ่อนตามที่กำหนด -->
+            <div class="mt-4 text-center">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-rose-100/90 border border-rose-300 text-rose-500 font-bold text-sm sm:text-base shadow-sm">
+                    ✨ เงื่อนไขพิเศษ: ตอบคำถามครบ 10 ข้อ ชนะ! ✨
+                </span>
+            </div>
+        </div>
+
+        <!-- ปุ่มเริ่มต้น (Start Game) ขนาดใหญ่ด้านล่าง สีขาวกึ่งโปร่งแสง ขอบโค้งมน ข้อความสีขาวตัวหนา -->
+        <div class="mb-2 sm:mb-4 w-full flex justify-center">
+            <button onclick="startGame()" class="btn-start px-12 sm:px-16 py-3.5 sm:py-4 rounded-full cursor-pointer">
+                <span class="text-white text-2xl sm:text-3xl font-extrabold tracking-wider">
+                    เริ่มเกม!
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. หน้าจอเล่นเกม (GAMEPLAY UI & CANVAS)     -->
+    <!-- ========================================== -->
+    <div id="gameScreen" class="hidden relative z-10 w-full h-full flex flex-col justify-between">
+        
+        <!-- แถบ HUD ด้านบน (Top Bar) -->
+        <div class="w-full flex justify-between items-center px-3 sm:px-6 pt-3 pr-14 z-20 pointer-events-none">
+            <!-- แถบแสดงคะแนน (บนซ้าย) -->
+            <div class="glass-pill px-4 sm:px-6 py-2 rounded-full flex items-center gap-2 pointer-events-auto">
+                <span class="text-lg sm:text-xl">⭐</span>
+                <span class="text-amber-900 font-bold text-sm sm:text-lg">
+                    คะแนน: <span id="scoreDisplay" class="text-amber-600 font-extrabold text-base sm:text-xl">0</span>
+                </span>
+            </div>
+
+            <!-- ชื่อเกมตรงกลาง (ซ่อนบนจอมือถือเล็กมาก) -->
+            <div class="hidden md:block glass-pill px-5 py-1.5 rounded-full">
+                <span class="text-amber-900 font-bold text-base">💛 วันพ่อแห่งชาติ 2569 💛</span>
+            </div>
+
+            <!-- แถบแสดงจำนวนข้อ (บนขวา) -->
+            <div class="glass-pill px-4 sm:px-6 py-2 rounded-full flex items-center gap-2 pointer-events-auto">
+                <span class="text-lg sm:text-xl">📝</span>
+                <span class="text-sky-900 font-bold text-sm sm:text-lg">
+                    ข้อที่: <span id="questionCountDisplay" class="text-sky-600 font-extrabold text-base sm:text-xl">0</span>/10
+                </span>
+            </div>
+        </div>
+
+        <!-- พื้นที่กระดานเกมหลัก + ตัวช่วยซ้าย + หลอดเวลาขวา -->
+        <div class="relative flex-1 w-full h-full flex items-center justify-center overflow-hidden">
+            
+            <!-- ตัวช่วยด้านซ้าย (หลอดไฟ Hint & ลูกศรไขว้ Shuffle) -->
+            <div class="absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-3 sm:gap-4">
+                <!-- ไอคอนหลอดไฟ (ใบ้ Hint) -->
+                <button onclick="useHint()" class="tool-btn w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex flex-col items-center justify-center text-amber-500 hover:bg-amber-50 group relative" title="ตัวช่วยใบ้ (Hint)">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7 drop-shadow" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7zM9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9v1z"/>
+                    </svg>
+                    <span class="text-[10px] font-bold text-slate-700 leading-none mt-0.5">ใบ้</span>
+                    <span id="hintBadge" class="absolute -top-1.5 -right-1.5 bg-amber-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">∞</span>
+                </button>
+
+                <!-- ไอคอนลูกศรไขว้ (สลับตำแหน่ง Shuffle) -->
+                <button onclick="shuffleBoard(true)" class="tool-btn w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex flex-col items-center justify-center text-sky-600 hover:bg-sky-50 relative" title="สลับตำแหน่ง (Shuffle)">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 3 21 3 21 8"></polyline>
+                        <line x1="4" y1="20" x2="21" y2="3"></line>
+                        <polyline points="21 16 21 21 16 21"></polyline>
+                        <line x1="15" y1="15" x2="21" y2="21"></line>
+                        <line x1="4" y1="4" x2="9" y2="9"></line>
+                    </svg>
+                    <span class="text-[10px] font-bold text-slate-700 leading-none mt-0.5">สลับ</span>
+                </button>
+            </div>
+
+            <!-- Canvas สำหรับวาดไพ่นกกระจอก 3D ความละเอียดสูง (HiDPI / 8K Crisp Rendering) -->
+            <canvas id="gameCanvas" class="w-full h-full block cursor-pointer touch-none"></canvas>
+
+            <!-- หลอดเวลาและดาว (ด้านขวา) -->
+            <div class="absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 z-20 flex flex-col items-center gap-1.5 pointer-events-none">
+                <!-- ดาว 3 ดวง -->
+                <div class="flex flex-col items-center gap-0.5 bg-white/70 backdrop-blur-md px-1.5 py-2 rounded-full border border-white shadow">
+                    <span id="star3" class="text-sm sm:text-base transition-all duration-300">⭐</span>
+                    <span id="star2" class="text-sm sm:text-base transition-all duration-300">⭐</span>
+                    <span id="star1" class="text-sm sm:text-base transition-all duration-300">⭐</span>
+                </div>
+
+                <!-- หลอดเวลาแนวตั้ง -->
+                <div class="w-4 sm:w-5 h-44 sm:h-56 bg-white/60 backdrop-blur-md rounded-full border-2 border-white p-0.5 shadow-inner flex flex-col justify-end overflow-hidden relative">
+                    <div id="timeBarFill" class="w-full h-full rounded-full bg-gradient-to-t from-amber-500 via-yellow-400 to-emerald-400 transition-all duration-200"></div>
+                </div>
+                <span id="timeText" class="text-[11px] sm:text-xs font-extrabold text-amber-950 bg-white/80 px-2 py-0.5 rounded-full shadow">180s</span>
+            </div>
+
+        </div>
+
+        <!-- แถบแจ้งเตือนสถานะสั้นๆ ด้านล่าง (Toast Message) -->
+        <div id="toastMsg" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 pointer-events-none opacity-0 transition-opacity duration-300">
+            <div class="glass-pill px-5 py-2 rounded-full text-sm sm:text-base font-bold text-amber-900 shadow-lg">
+                ข้อความแจ้งเตือน
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 3. หน้าต่างคำถาม & เฉลยค้างไว้จนกว่าจะคลิกซ้าย -->
+    <!-- ========================================== -->
+    <div id="quizModal" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div id="quizCard" class="glass-panel bg-white/90 w-full max-w-xl rounded-3xl p-5 sm:p-7 shadow-2xl border-4 border-amber-300 transform transition-all">
+            
+            <!-- หัวข้อคำถาม -->
+            <div class="flex items-center justify-between mb-3">
+                <span class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs sm:text-sm border border-amber-300">
+                    💛 คำถามเทิดพระเกียรติ ข้อที่ <span id="modalQNum">1</span>/10
+                </span>
+                <span id="matchedPairPreview" class="text-2xl bg-sky-100 px-3 py-1 rounded-2xl border border-sky-200">
+                    🌾 + 🌾
+                </span>
+            </div>
+
+            <!-- เนื้อหาคำถาม -->
+            <h3 id="questionText" class="text-lg sm:text-2xl font-bold text-slate-800 leading-snug mb-5">
+                กำลังโหลดคำถาม...
+            </h3>
+
+            <!-- ตัวเลือก 4 ข้อ (สุ่มตำแหน่งคำตอบที่ถูกต้อง ไม่ใช่แค่ ก.) -->
+            <div id="optionsContainer" class="flex flex-col gap-2.5 sm:gap-3">
+                <!-- ปุ่มตัวเลือกจะถูกสร้างด้วย JS -->
+            </div>
+
+            <!-- กล่องแสดงเฉลย (จะปรากฏเมื่อเลือกคำตอบแล้ว และค้างไว้จนกว่าจะคลิกซ้ายตรงไหนก็ได้) -->
+            <div id="explanationBox" class="hidden mt-5 p-4 rounded-2xl border-2 transition-all">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="resultIcon" class="text-2xl">✅</span>
+                    <span id="resultTitle" class="text-lg sm:text-xl font-extrabold">ยอดเยี่ยม! ตอบถูกต้อง (+5 คะแนน)</span>
+                </div>
+                <p id="explanationText" class="text-slate-700 text-sm sm:text-base leading-relaxed mt-1">
+                    คำอธิบายเพิ่มเติม...
+                </p>
+                <div class="mt-3 pt-2 border-t border-slate-300/60 text-center">
+                    <span class="inline-block animate-pulse text-amber-800 font-bold text-xs sm:text-sm bg-amber-200/80 px-4 py-1.5 rounded-full">
+                        🖱️ คลิกเมาส์ซ้าย (หรือแตะหน้าจอ) ตรงไหนก็ได้ เพื่อเล่นต่อ...
+                    </span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 4. หน้าต่างสรุปผลแพ้/ชนะ (GAME OVER / WIN)  -->
+    <!-- ========================================== -->
+    <div id="endModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-panel bg-white/95 w-full max-w-md rounded-3xl p-6 sm:p-8 text-center border-4 border-amber-400 shadow-2xl">
+            <div id="endStars" class="text-4xl sm:text-5xl mb-2 tracking-widest drop-shadow">
+                ⭐⭐⭐
+            </div>
+            <h2 id="endTitle" class="text-2xl sm:text-4xl font-extrabold text-amber-800 mb-2">
+                ยินดีด้วย! คุณชนะแล้ว
+            </h2>
+            <p id="endSubtitle" class="text-slate-600 text-sm sm:text-base mb-5">
+                น้อมรำลึกในพระมหากรุณาธิคุณ รัชกาลที่ ๙
+            </p>
+
+            <div class="bg-amber-50/90 rounded-2xl p-4 border border-amber-200 mb-6 flex justify-around">
+                <div>
+                    <div class="text-xs text-slate-500 font-medium">คะแนนรวม</div>
+                    <div id="finalScore" class="text-2xl sm:text-3xl font-extrabold text-amber-600">0</div>
+                </div>
+                <div class="w-px bg-amber-200"></div>
+                <div>
+                    <div class="text-xs text-slate-500 font-medium">ตอบคำถามสำเร็จ</div>
+                    <div id="finalQuestions" class="text-2xl sm:text-3xl font-extrabold text-sky-600">10/10</div>
+                </div>
+            </div>
+
+            <button onclick="restartGame()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-500 hover:to-yellow-600 text-white font-extrabold text-lg sm:text-xl shadow-lg active:scale-95 transition cursor-pointer">
+                🔄 เล่นใหม่อีกครั้ง
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. ระบบเสียงดนตรีไทย-สากลบรรเลงอันไพเราะ (Tone.js Procedural Music)
+        // =========================================================================
+        let isMusicPlaying = false;
+        let musicLoop = null;
+        let synth = null;
+        let padSynth = null;
+
+        async function initAudio() {
+            if (synth) return;
+            await Tone.start();
+
+            // เสียงพิณ/ระนาดแก้วใสๆ
+            synth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: { type: "triangle" },
+                envelope: { attack: 0.05, decay: 0.4, sustain: 0.3, release: 1.5 }
+            }).toDestination();
+            synth.volume.value = -12;
+
+            // เสียงคลอพื้นหลังนุ่มนวล
+            padSynth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: { type: "sine" },
+                envelope: { attack: 0.8, decay: 0.5, sustain: 0.6, release: 2.0 }
+            }).toDestination();
+            padSynth.volume.value = -20;
+
+            // ทำนองเพลงไทยเพนทาโทนิก (Pentatonic) อ่อนโยน ชวนรำลึกถึงพ่อหลวง
+            const melody = [
+                { note: "C5", dur: "4n", time: 0 },
+                { note: "D5", dur: "4n", time: 0.5 },
+                { note: "E5", dur: "2n", time: 1.0 },
+                { note: "G5", dur: "4n", time: 2.0 },
+                { note: "E5", dur: "4n", time: 2.5 },
+                { note: "D5", dur: "2n", time: 3.0 },
+
+                { note: "A4", dur: "4n", time: 4.0 },
+                { note: "C5", dur: "4n", time: 4.5 },
+                { note: "D5", dur: "2n", time: 5.0 },
+                { note: "E5", dur: "4n", time: 6.0 },
+                { note: "D5", dur: "4n", time: 6.5 },
+                { note: "C5", dur: "2n", time: 7.0 },
+
+                { note: "G5", dur: "4n", time: 8.0 },
+                { note: "A5", dur: "4n", time: 8.5 },
+                { note: "G5", dur: "4n", time: 9.0 },
+                { note: "E5", dur: "4n", time: 9.5 },
+                { note: "D5", dur: "2n", time: 10.0 },
+                { note: "C5", dur: "2n", time: 11.0 }
+            ];
+
+            const chords = [
+                { notes: ["C3", "G3", "E4"], time: 0 },
+                { notes: ["G2", "D3", "B3"], time: 2.0 },
+                { notes: ["A2", "E3", "C4"], time: 4.0 },
+                { notes: ["F2", "C3", "A3"], time: 6.0 },
+                { notes: ["C3", "G3", "E4"], time: 8.0 },
+                { notes: ["G2", "D3", "B3"], time: 10.0 }
+            ];
+
+            let step = 0;
+            musicLoop = new Tone.Loop((time) => {
+                const currentBeat = step * 0.5;
+                melody.forEach(m => {
+                    if (Math.abs(m.time - currentBeat) < 0.01) {
+                        synth.triggerAttackRelease(m.note, m.dur, time);
+                    }
+                });
+                chords.forEach(c => {
+                    if (Math.abs(c.time - currentBeat) < 0.01) {
+                        padSynth.triggerAttackRelease(c.notes, "1n", time);
+                    }
+                });
+                step = (step + 1) % 24;
+            }, "4n");
+        }
+
+        async function toggleMusic() {
+            await initAudio();
+            if (!isMusicPlaying) {
+                Tone.Transport.start();
+                musicLoop.start(0);
+                isMusicPlaying = true;
+                document.getElementById('musicIcon').innerText = '🎵';
+            } else {
+                musicLoop.stop();
+                Tone.Transport.stop();
+                isMusicPlaying = false;
+                document.getElementById('musicIcon').innerText = '🔇';
+            }
+        }
+
+        function playSoundEffect(type) {
+            if (!synth) return;
+            const now = Tone.now();
+            if (type === 'select') {
+                synth.triggerAttackRelease("E5", "16n", now);
+            } else if (type === 'match') {
+                synth.triggerAttackRelease(["C5", "E5", "G5"], "8n", now);
+            } else if (type === 'wrong') {
+                synth.triggerAttackRelease(["C3", "Db3"], "8n", now);
+            } else if (type === 'win') {
+                synth.triggerAttackRelease(["C5", "E5", "G5", "C6"], "4n", now);
+            }
+        }
+
+        // =========================================================================
+        // 2. คลังข้อมูลไพ่ (ข้าว ปลา ผัก ผลไม้ 3D) และคลังคำถามวันพ่อ & รัชกาลที่ 9
+        // =========================================================================
+        const TILE_TYPES = [
+            { id: 'rice', name: 'ข้าวหอมมะลิ', emoji: '🌾', bgTop: '#FEF9C3', bgBot: '#FDE047', accent: '#CA8A04' },
+            { id: 'fish', name: 'ปลานิลพระราชทาน', emoji: '🐟', bgTop: '#E0F2FE', bgBot: '#7DD3FC', accent: '#0284C7' },
+            { id: 'mango', name: 'มะม่วงน้ำดอกไม้', emoji: '🥭', bgTop: '#FFEDD5', bgBot: '#FDBA74', accent: '#EA580C' },
+            { id: 'banana', name: 'กล้วยน้ำว้า', emoji: '🍌', bgTop: '#FEF08A', bgBot: '#FACC15', accent: '#A16207' },
+            { id: 'corn', name: 'ข้าวโพดหวาน', emoji: '🌽', bgTop: '#FEF3C7', bgBot: '#FBBF24', accent: '#B45309' },
+            { id: 'watermelon', name: 'แตงโม', emoji: '🍉', bgTop: '#FFE4E6', bgBot: '#FDA4AF', accent: '#E11D48' },
+            { id: 'pineapple', name: 'สับปะรด', emoji: '🍍', bgTop: '#FEF9C3', bgBot: '#F59E0B', accent: '#92400E' },
+            { id: 'carrot', name: 'แครอทโครงการหลวง', emoji: '🥕', bgTop: '#FFEDD5', bgBot: '#FB923C', accent: '#C2410C' },
+            { id: 'cabbage', name: 'กะหล่ำปลีโครงการหลวง', emoji: '🥬', bgTop: '#DCFCE7', bgBot: '#86EFAC', accent: '#15803D' },
+            { id: 'strawberry', name: 'สตรอว์เบอร์รีโครงการหลวง', emoji: '🍓', bgTop: '#FCE7F3', bgBot: '#F472B6', accent: '#BE185D' },
+            { id: 'orange', name: 'ส้มสายน้ำผึ้ง', emoji: '🍊', bgTop: '#FFEDD5', bgBot: '#F97316', accent: '#9A3412' },
+            { id: 'coconut', name: 'มะพร้าวน้ำหอม', emoji: '🥥', bgTop: '#F3F4F6', bgBot: '#D1D5DB', accent: '#4B5563' }
+        ];
+
+        // คลังคำถาม 15 ข้อ (คำตอบที่ถูกกระจายอยู่หลากหลายข้อ ไม่ใช่แค่ ก.)
+        const QUESTIONS_BANK = [
+            {
+                q: "วันพ่อแห่งชาติของประเทศไทย ตรงกับวันที่เท่าไรของทุกปี?",
+                options: ["ก. 13 ตุลาคม", "ข. 5 ธันวาคม", "ค. 23 ตุลาคม", "ง. 12 สิงหาคม"],
+                correctIndex: 1, // ข.
+                explanation: "วันที่ 5 ธันวาคม ของทุกปี เป็นวันคล้ายวันพระบรมราชสมภพของพระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดชมหาราช บรมนาถบพิตร (รัชกาลที่ 9) และเป็นวันพ่อแห่งชาติ"
+            },
+            {
+                q: "ดอกไม้ประจำวันพ่อแห่งชาติของไทย คือดอกไม้อะไร?",
+                options: ["ก. ดอกมะลิ", "ข. ดอกดาวเรือง", "ค. ดอกพุทธรักษา", "ง. ดอกราชพฤกษ์"],
+                correctIndex: 2, // ค.
+                explanation: "ดอกพุทธรักษา สีเหลือง เป็นดอกไม้ประจำวันพ่อแห่งชาติ มีความหมายอันเป็นมงคลว่า พระพุทธเจ้าทรงปกป้องคุ้มครองให้มีแต่ความสงบสุขร่มเย็น"
+            },
+            {
+                q: "ปลาชนิดใดที่จักรพรรดิอากิฮิโตะทูลเกล้าฯ ถวายแด่ในหลวง ร.9 และทรงเพาะพันธุ์แจกจ่ายแก่ประชาชน?",
+                options: ["ก. ปลาตะเพียน", "ข. ปลาดุกอุย", "ค. ปลาช่อน", "ง. ปลานิล"],
+                correctIndex: 3, // ง.
+                explanation: "ปลานิล เป็นปลาที่ในหลวง ร.9 ทรงเลี้ยงและเพาะขยายพันธุ์ในสระสวนจิตรลดา ก่อนพระราชทานให้กรมประมงนำไปแจกจ่ายแก่เกษตรกรทั่วประเทศ"
+            },
+            {
+                q: "หลักปรัชญาของเศรษฐกิจพอเพียง ประกอบด้วย 3 ห่วง 2 เงื่อนไข ข้อใดคือ '3 ห่วง'?",
+                options: ["ก. พอประมาณ มีเหตุผล มีภูมิคุ้มกันที่ดี", "ข. ขยัน ประหยัด ซื่อสัตย์", "ค. ความรู้ คุณธรรม จริยธรรม", "ง. ดิน น้ำ ป่าไม้"],
+                correctIndex: 0, // ก.
+                explanation: "3 ห่วง ได้แก่ ความพอประมาณ ความมีเหตุผล และการมีภูมิคุ้มกันที่ดีในตัว ภายใต้ 2 เงื่อนไข คือ ความรู้ และ คุณธรรม"
+            },
+            {
+                q: "โครงการเกษตรทฤษฎีใหม่ แบ่งพื้นที่ทำกินออกเป็น 4 ส่วน ในอัตราส่วนเท่าใด?",
+                options: ["ก. 40 : 30 : 20 : 10", "ข. 25 : 25 : 25 : 25", "ค. 30 : 30 : 30 : 10", "ง. 50 : 20 : 20 : 10"],
+                correctIndex: 2, // ค.
+                explanation: "อัตราส่วน 30 : 30 : 30 : 10 คือ ขุดสระกักเก็บน้ำ 30%, ปลูกข้าว 30%, ปลูกพืชไร่ไม้ผล 30% และเป็นที่อยู่อาศัย/เลี้ยงสัตว์ 10%"
+            },
+            {
+                q: "โครงการพระราชดำริ 'ฝนหลวง' มีจุดเริ่มต้นจากการเสด็จฯ เยี่ยมราษฎรในภูมิภาคใด?",
+                options: ["ก. ภาคเหนือ", "ข. ภาคใต้", "ค. ภาคตะวันออก", "ง. ภาคตะวันออกเฉียงเหนือ (อีสาน)"],
+                correctIndex: 3, // ง.
+                explanation: "เมื่อปี พ.ศ. 2498 ในหลวง ร.9 เสด็จฯ เยี่ยมราษฎรภาคตะวันออกเฉียงเหนือ และทรงเห็นความแห้งแล้งขาดแคลนน้ำ จึงเกิดพระราชดำริโครงการฝนหลวงขึ้น"
+            },
+            {
+                q: "โครงการ 'แก้มลิง' ของในหลวง ร.9 มีวัตถุประสงค์หลักเพื่อแก้ปัญหาใด?",
+                options: ["ก. ปัญหาดินเค็ม", "ข. ปัญหาน้ำท่วมและน้ำแล้ง", "ค. ปัญหาหมอกควัน", "ง. ปัญหาการจราจร"],
+                correctIndex: 1, // ข.
+                explanation: "โครงการแก้มลิง ใช้หลักการกักเก็บน้ำไว้ชั่วคราวในพื้นที่รับน้ำยามน้ำหลาก (เหมือนลิงอมกล้วยไว้ที่แก้ม) แล้วค่อยระบายออกเมื่อระดับน้ำลดลง"
+            },
+            {
+                q: "หญ้าชนิดใดที่ในหลวง ร.9 ทรงนำมาใช้ในการอนุรักษ์ดินและน้ำ ป้องกันการพังทลายของหน้าดิน?",
+                options: ["ก. หญ้าคา", "ข. หญ้าแพรก", "ค. หญ้าแฝก", "ง. หญ้าเนเปียร์"],
+                correctIndex: 2, // ค.
+                explanation: "หญ้าแฝก มีรากที่หยั่งลึกและสานกันแน่นเหมือนกำแพงใต้ดิน ช่วยยึดดินและอุ้มความชื้นได้อย่างดีเยี่ยม"
+            },
+            {
+                q: "โครงการ 'แกล้งดิน' เป็นพระราชดำริเพื่อแก้ไขปัญหาดินประเภทใด?",
+                options: ["ก. ดินเปรี้ยวจัด (ดินพรุ)", "ข. ดินทราย", "ค. ดินลูกรัง", "ง. ดินเหนียวแข็ง"],
+                correctIndex: 0, // ก.
+                explanation: "โครงการแกล้งดิน ณ ศูนย์ศึกษาการพัฒนาพิกุลทอง จ.นราธิวาส คือการทำให้ดินเปรี้ยวจัดจนถึงที่สุด แล้วปรับปรุงดินด้วยปูนมาร์ลหรือปูนขาวจนสามารถเพาะปลูกได้"
+            },
+            {
+                q: "มูลนิธิโครงการหลวง ก่อตั้งขึ้นเพื่อส่งเสริมให้ชาวเขาปลูกพืชเมืองหนาวทดแทนสิ่งใด?",
+                options: ["ก. การปลูกข้าวโพด", "ข. การปลูกฝิ่นและการทำไร่เลื่อนลอย", "ค. การทำเหมืองแร่", "ง. การเลี้ยงสัตว์ป่า"],
+                correctIndex: 1, // ข.
+                explanation: "โครงการหลวงช่วยให้ชาวเขาเลิกปลูกฝิ่นและหยุดทำไร่เลื่อนลอย หันมาปลูกผัก ผลไม้ และดอกไม้เมืองหนาวสร้างรายได้อย่างยั่งยืน"
+            },
+            {
+                q: "กังหันน้ำชัยพัฒนา เป็นสิ่งประดิษฐ์ที่ช่วยแก้ปัญหาสิ่งแวดล้อมด้านใด?",
+                options: ["ก. ผลิตกระแสไฟฟ้า", "ข. สูบน้ำเข้านา", "ค. บำบัดน้ำเสียโดยการเติมออกซิเจน", "ง. ดักจับขยะในแม่น้ำ"],
+                correctIndex: 2, // ค.
+                explanation: "กังหันน้ำชัยพัฒนา ทำหน้าที่ตีน้ำและหมุนเวียนเติมออกซิเจนลงในแหล่งน้ำเสีย ช่วยฟื้นฟูคุณภาพน้ำได้อย่างมีประสิทธิภาพ"
+            },
+            {
+                q: "องค์การสหประชาชาติ (UN) ได้ประกาศให้วันที่ 5 ธันวาคม ของทุกปี เป็นวันสำคัญใดของโลก?",
+                options: ["ก. วันน้ำโลก", "ข. วันป่าไม้โลก", "ค. วันสิ่งแวดล้อมโลก", "ง. วันดินโลก (World Soil Day)"],
+                correctIndex: 3, // ง.
+                explanation: "UN ประกาศให้วันที่ 5 ธันวาคม เป็น 'วันดินโลก' เพื่อสดุดีพระเกียรติคุณของในหลวง ร.9 ในฐานะนักวิทยาศาสตร์ดินเพื่อมนุษยธรรม"
+            }
+        ];
+
+        // =========================================================================
+        // 3. สถานะเกม (GAME STATE) & การตั้งค่ากระดานไพ่นกกระจอก 3D
+        // =========================================================================
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let tiles = []; // รายการไพ่ทั้งหมดบนกระดาน
+        let selectedTile = null; // ไพ่ใบที่ 1 ที่ถูกเลือก
+        let hintPair = []; // คู่ไพ่ที่กำลังกระพริบใบ้
+        let score = 0;
+        let questionsAnswered = 0;
+        const TARGET_QUESTIONS = 10;
+
+        let maxTime = 180; // 180 วินาที
+        let timeLeft = 180;
+        let timerInterval = null;
+
+        let isPaused = false; // หยุดเกมชั่วคราวขณะเปิดหน้าต่างคำถาม/เฉลย
+        let isWaitingForClickAfterExplain = false; // ค้างหน้าเฉลยจนกว่าจะคลิกซ้าย
+        let pendingMatchedPair = null; // เก็บคู่ไพ่ที่รอทำลายหลังตอบคำถามเสร็จ
+        let usedQuestionIndices = [];
+
+        // ตัวแปรสำหรับคำนวณขนาดและตำแหน่งบน Canvas แบบ Responsive
+        let tileW = 64;
+        let tileH = 82;
+        let tileDepthX = 8;
+        let tileDepthY = 10;
+        let boardOffsetX = 0;
+        let boardOffsetY = 0;
+
+        // =========================================================================
+        // 4. สร้างรูปแบบการจัดเรียงไพ่นกกระจอก 3 มิติ (Mahjong Solitaire Layout)
+        // =========================================================================
+        function generateBoardLayout() {
+            // ออกแบบผังไพ่ 3 ชั้น (Layer 0, 1, 2) รวม 36 ใบ (18 คู่) เพื่อให้เล่นสนุกและไม่ซับซ้อนเกินไปบนมือถือ
+            // พิกัด (col, row, layer) ใช้หน่วยครึ่งช่อง (grid step = 0.5) เพื่อความยืดหยุ่น
+            const layoutCoords = [
+                // ชั้นล่างสุด (Layer 0) - 24 ใบ
+                {c: 1, r: 0, l: 0}, {c: 2, r: 0, l: 0}, {c: 3, r: 0, l: 0}, {c: 4, r: 0, l: 0}, {c: 5, r: 0, l: 0}, {c: 6, r: 0, l: 0},
+                {c: 0, r: 1, l: 0}, {c: 1, r: 1, l: 0}, {c: 2, r: 1, l: 0}, {c: 3, r: 1, l: 0}, {c: 4, r: 1, l: 0}, {c: 5, r: 1, l: 0}, {c: 6, r: 1, l: 0}, {c: 7, r: 1, l: 0},
+                {c: 0, r: 2, l: 0}, {c: 1, r: 2, l: 0}, {c: 2, r: 2, l: 0}, {c: 3, r: 2, l: 0}, {c: 4, r: 2, l: 0}, {c: 5, r: 2, l: 0}, {c: 6, r: 2, l: 0}, {c: 7, r: 2, l: 0},
+                {c: 1, r: 3, l: 0}, {c: 2, r: 3, l: 0}, {c: 3, r: 3, l: 0}, {c: 4, r: 3, l: 0}, {c: 5, r: 3, l: 0}, {c: 6, r: 3, l: 0},
+
+                // ชั้นกลาง (Layer 1) - 10 ใบ
+                {c: 2, r: 1, l: 1}, {c: 3, r: 1, l: 1}, {c: 4, r: 1, l: 1}, {c: 5, r: 1, l: 1},
+                {c: 2, r: 2, l: 1}, {c: 3, r: 2, l: 1}, {c: 4, r: 2, l: 1}, {c: 5, r: 2, l: 1},
+
+                // ชั้นบนสุด (Layer 2) - 4 ใบ (ยอดพีระมิด)
+                {c: 3, r: 1.5, l: 2}, {c: 4, r: 1.5, l: 2}
+            ];
+            // รวมทั้งหมด 28 + 8 + 2 = 38 ใบ (19 คู่) -> เพียงพอสำหรับตอบคำถาม 10 ข้อ และเคลียร์กระดาน!
+
+            // สุ่มชนิดไพ่เป็นคู่ๆ (19 คู่)
+            let pairPool = [];
+            for (let i = 0; i < layoutCoords.length / 2; i++) {
+                const type = TILE_TYPES[i % TILE_TYPES.length];
+                pairPool.push(type, type);
+            }
+            // สลับลำดับไพ่แบบ Fisher-Yates
+            for (let i = pairPool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pairPool[i], pairPool[j]] = [pairPool[j], pairPool[i]];
+            }
+
+            tiles = layoutCoords.map((pos, idx) => ({
+                id: idx,
+                c: pos.c,
+                r: pos.r,
+                l: pos.l,
+                type: pairPool[idx],
+                removed: false
+            }));
+
+            // ตรวจสอบว่ามีคู่เปิดโล่งอย่างน้อย 1 คู่ ถ้าไม่มีให้สลับอัตโนมัติ
+            if (findAvailablePairs().length === 0) {
+                shuffleBoard(false);
+            }
+        }
+
+        // =========================================================================
+        // 5. กฎการเช็คว่าแผ่นป้าย "เปิดโล่ง (สว่าง)" หรือ "ถูกปิดกั้น (สีเทาทึบ)"
+        // =========================================================================
+        function isTileFree(tile) {
+            if (tile.removed) return false;
+
+            const activeTiles = tiles.filter(t => !t.removed && t.id !== tile.id);
+
+            // 1. เช็คว่ามีแผ่นอื่นวางทับอยู่ด้านบน (l + 1) และทับซ้อนตำแหน่ง (|dc| < 1 และ |dr| < 1) หรือไม่
+            const hasTopBlocker = activeTiles.some(other =>
+                other.l === tile.l + 1 &&
+                Math.abs(other.c - tile.c) < 0.95 &&
+                Math.abs(other.r - tile.r) < 0.95
+            );
+            if (hasTopBlocker) return false;
+
+            // 2. เช็คสิ่งกีดขวางด้านซ้าย (c - 1) และด้านขวา (c + 1) ในชั้นเดียวกัน (l)
+            const hasLeftBlocker = activeTiles.some(other =>
+                other.l === tile.l &&
+                Math.abs(other.c - (tile.c - 1)) < 0.1 &&
+                Math.abs(other.r - tile.r) < 0.95
+            );
+            const hasRightBlocker = activeTiles.some(other =>
+                other.l === tile.l &&
+                Math.abs(other.c - (tile.c + 1)) < 0.1 &&
+                Math.abs(other.r - tile.r) < 0.95
+            );
+
+            // ต้องเปิดว่างด้านซ้าย หรือ ด้านขวา อย่างน้อย 1 ด้าน
+            return !hasLeftBlocker || !hasRightBlocker;
+        }
+
+        // ค้นหาคู่ไพ่ที่เปิดโล่งและเหมือนกันทั้งหมดบนกระดาน
+        function findAvailablePairs() {
+            const freeTiles = tiles.filter(t => !t.removed && isTileFree(t));
+            const pairs = [];
+            for (let i = 0; i < freeTiles.length; i++) {
+                for (let j = i + 1; j < freeTiles.length; j++) {
+                    if (freeTiles[i].type.id === freeTiles[j].type.id) {
+                        pairs.push([freeTiles[i], freeTiles[j]]);
+                    }
+                }
+            }
+            return pairs;
+        }
+
+        // =========================================================================
+        // 6. ระบบวาดกราฟิก 3D ไพ่นกกระจอกความละเอียดสูง 8K Crisp บน HTML5 Canvas
+        // =========================================================================
+        function resizeCanvas() {
+            const container = canvas.parentElement;
+            const dpr = Math.min(window.devicePixelRatio || 1, 3); // รองรับจอความละเอียดสูง Retina / 4K / 8K
+            const rect = container.getBoundingClientRect();
+
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            // คำนวณขนาดไพ่ให้พอดีกับหน้าจอ (เว้นพื้นที่ซ้ายให้ปุ่มตัวช่วย และขวาให้หลอดเวลา)
+            const availW = rect.width - 135; // เว้นซ้ายขวา
+            const availH = rect.height - 30; // เว้นบนล่าง
+
+            // กระดานกว้าง 8 คอลัมน์ สูง 4 แถว
+            const calcW = Math.floor(availW / 8.3);
+            const calcH = Math.floor(availH / 4.4);
+
+            // รักษาสัดส่วนไพ่ 3:4
+            tileW = Math.max(36, Math.min(calcW, Math.floor(calcH * 0.78), 96));
+            tileH = Math.floor(tileW * 1.26);
+            tileDepthX = Math.max(4, Math.floor(tileW * 0.11));
+            tileDepthY = Math.max(5, Math.floor(tileH * 0.11));
+
+            const totalBoardW = 8 * tileW;
+            const totalBoardH = 4 * tileH;
+            boardOffsetX = (rect.width - totalBoardW) / 2;
+            boardOffsetY = (rect.height - totalBoardH) / 2 + 6;
+        }
+
+        function getTileScreenPos(tile) {
+            // วางซ้อนแบบ 3D Isometric เยื้องขึ้นซ้ายตามชั้น layer
+            const x = boardOffsetX + tile.c * tileW - tile.l * (tileDepthX * 0.85);
+            const y = boardOffsetY + tile.r * tileH - tile.l * (tileDepthY * 0.85);
+            return { x, y };
+        }
+
+        function drawRoundRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+        }
+
+        function drawSingleTile(tile) {
+            const { x, y } = getTileScreenPos(tile);
+            const free = isTileFree(tile);
+            const isSelected = selectedTile && selectedTile.id === tile.id;
+            const isHinted = hintPair.some(h => h.id === tile.id);
+            const r = Math.max(8, Math.floor(tileW * 0.16));
+
+            ctx.save();
+
+            // ยกไพ่ขึ้นเล็กน้อยถ้าถูกเลือก
+            const liftY = isSelected ? -6 : 0;
+            const drawX = x;
+            const drawY = y + liftY;
+
+            // 1. เงาตกกระทบพื้น (Drop Shadow)
+            ctx.fillStyle = "rgba(120, 80, 10, 0.22)";
+            drawRoundRect(ctx, drawX + tileDepthX + 3, drawY + tileDepthY + 4, tileW, tileH, r);
+            ctx.fill();
+
+            // 2. ขอบความหนา 3D ด้านล่างและด้านขวา (ฐานไพ่สีเขียวมรกต/ทองเข้มแบบไพ่นกกระจอกหรู)
+            const baseGrad = ctx.createLinearGradient(drawX, drawY, drawX + tileW, drawY + tileH);
+            if (free) {
+                baseGrad.addColorStop(0, "#D97706"); // ทองอำพัน
+                baseGrad.addColorStop(1, "#92400E"); // น้ำตาลทองเข้ม
+            } else {
+                baseGrad.addColorStop(0, "#64748B"); // เทาเข้มสำหรับแผ่นที่ถูกปิดกั้น
+                baseGrad.addColorStop(1, "#334155");
+            }
+            ctx.fillStyle = baseGrad;
+            drawRoundRect(ctx, drawX + tileDepthX, drawY + tileDepthY, tileW, tileH, r);
+            ctx.fill();
+
+            // ชั้นกลางสีขาวงาช้าง (Ivory Layer)
+            ctx.fillStyle = free ? "#F8FAFC" : "#94A3B8";
+            drawRoundRect(ctx, drawX + tileDepthX * 0.45, drawY + tileDepthY * 0.45, tileW, tileH, r);
+            ctx.fill();
+
+            // 3. หน้าไพ่หลัก (Face)
+            const faceGrad = ctx.createLinearGradient(drawX, drawY, drawX, drawY + tileH);
+            if (free) {
+                // แผ่นเปิดโล่ง: สีสว่างสดใสไล่เฉดพาสเทลตามชนิดพืชผล
+                faceGrad.addColorStop(0, "#FFFFFF");
+                faceGrad.addColorStop(0.55, tile.type.bgTop);
+                faceGrad.addColorStop(1, tile.type.bgBot);
+            } else {
+                // แผ่นถูกปิดกั้น: สีเทาทึบกดไม่ได้ตามกติกา
+                faceGrad.addColorStop(0, "#CBD5E1");
+                faceGrad.addColorStop(1, "#94A3B8");
+            }
+
+            ctx.fillStyle = faceGrad;
+            drawRoundRect(ctx, drawX, drawY, tileW, tileH, r);
+            ctx.fill();
+
+            // ขอบไพ่
+            ctx.lineWidth = isSelected ? 3.5 : (isHinted ? 3.5 : 1.5);
+            if (isSelected) {
+                ctx.strokeStyle = "#EF4444"; // ขอบแดงทองเมื่อเลือก
+            } else if (isHinted) {
+                const pulse = Math.sin(Date.now() / 150) > 0;
+                ctx.strokeStyle = pulse ? "#10B981" : "#F59E0B";
+            } else {
+                ctx.strokeStyle = free ? "#FFFFFF" : "#64748B";
+            }
+            ctx.stroke();
+
+            // 4. วาดภาพไอคอน ข้าว ปลา ผัก ผลไม้ 3D ตรงกลางไพ่
+            ctx.globalAlpha = free ? 1.0 : 0.45; // แผ่นสีทึบจะจางลงชัดเจน
+            const fontSize = Math.floor(tileW * 0.56);
+            ctx.font = `${fontSize}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+
+            // เงาใต้ไอคอนให้ดูนูน 3 มิติ
+            ctx.fillStyle = "rgba(0,0,0,0.15)";
+            ctx.fillText(tile.type.emoji, drawX + tileW / 2 + 1.5, drawY + tileH * 0.44 + 2);
+
+            ctx.fillStyle = "#000000";
+            ctx.fillText(tile.type.emoji, drawX + tileW / 2, drawY + tileH * 0.44);
+
+            // 5. ชื่อพืชผลภาษาไทยขนาดเล็กด้านล่างไพ่ (ถ้าจอใหญ่พอ)
+            if (tileW >= 54) {
+                const labelSize = Math.max(9, Math.floor(tileW * 0.14));
+                ctx.font = `600 ${labelSize}px 'Kanit', sans-serif`;
+                ctx.fillStyle = free ? tile.type.accent : "#334155";
+                const shortName = tile.type.name.replace("โครงการหลวง", "").replace("พระราชทาน", "");
+                ctx.fillText(shortName, drawX + tileW / 2, drawY + tileH * 0.83);
+            }
+
+            // 6. แสงสะท้อนเงาแก้ว (Glossy Highlight) ด้านบนไพ่เปิดโล่ง
+            if (free) {
+                const glossGrad = ctx.createLinearGradient(drawX, drawY, drawX, drawY + tileH * 0.35);
+                glossGrad.addColorStop(0, "rgba(255, 255, 255, 0.65)");
+                glossGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+                ctx.fillStyle = glossGrad;
+                drawRoundRect(ctx, drawX + 2, drawY + 2, tileW - 4, tileH * 0.35, r - 2);
+                ctx.fill();
+            }
+
+            ctx.restore();
+        }
+
+        function renderLoop() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            ctx.clearRect(0, 0, rect.width, rect.height);
+
+            // เรียงลำดับการวาดจากชั้นล่างไปบน (l), แถวบนไปล่าง (r), ซ้ายไปขวา (c) เพื่อให้มิติ 3D ซ้อนทับถูกต้อง
+            const sortedTiles = tiles
+                .filter(t => !t.removed)
+                .sort((a, b) => {
+                    if (a.l !== b.l) return a.l - b.l;
+                    if (a.r !== b.r) return a.r - b.r;
+                    return a.c - b.c;
+                });
+
+            sortedTiles.forEach(tile => drawSingleTile(tile));
+
+            requestAnimationFrame(renderLoop);
+        }
+
+        // =========================================================================
+        // 7. การโต้ตอบ (คลิกเมาส์ซ้าย / แตะหน้าจอ) และการจับคู่
+        // =========================================================================
+        function handleCanvasPointerDown(e) {
+            if (isPaused) return;
+            e.preventDefault();
+
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            const clickX = clientX - rect.left;
+            const clickY = clientY - rect.top;
+
+            // ตรวจสอบไพ่จากชั้นบนสุดลงล่างสุด (Top-down Hit Detection)
+            const sortedTopDown = tiles
+                .filter(t => !t.removed)
+                .sort((a, b) => {
+                    if (a.l !== b.l) return b.l - a.l;
+                    if (a.r !== b.r) return b.r - a.r;
+                    return b.c - a.c;
+                });
+
+            let clickedTile = null;
+            for (const tile of sortedTopDown) {
+                const { x, y } = getTileScreenPos(tile);
+                if (clickX >= x && clickX <= x + tileW && clickY >= y && clickY <= y + tileH) {
+                    clickedTile = tile;
+                    break;
+                }
+            }
+
+            if (!clickedTile) return;
+
+            // เช็คว่าเป็นแผ่นที่เปิดโล่ง (สีสว่าง) หรือไม่
+            if (!isTileFree(clickedTile)) {
+                playSoundEffect('wrong');
+                showToast("🔒 แผ่นนี้ถูกปิดกั้นอยู่ ต้องเปิดว่างด้านซ้ายหรือขวาและไม่มีแผ่นทับ!");
+                return;
+            }
+
+            hintPair = []; // ล้างไฮไลต์ตัวช่วยเมื่อผู้เล่นกด
+
+            // กรณียังไม่เคยเลือก หรือกดซ้ำใบเดิมเพื่อยกเลิก
+            if (!selectedTile) {
+                selectedTile = clickedTile;
+                playSoundEffect('select');
+            } else if (selectedTile.id === clickedTile.id) {
+                selectedTile = null;
+                playSoundEffect('select');
+            } else {
+                // เลือกครบ 2 ใบแล้ว! ตรวจสอบว่าภาพเหมือนกันหรือไม่
+                if (selectedTile.type.id === clickedTile.type.id) {
+                    // จับคู่ภาพเหมือนกันสำเร็จ!
+                    playSoundEffect('match');
+                    pendingMatchedPair = [selectedTile, clickedTile];
+                    selectedTile = null;
+
+                    // เปิดหน้าต่างคำถามก่อนทำลายไพ่
+                    openQuizModal(pendingMatchedPair[0].type);
+                } else {
+                    // แตะเลือกแผ่นป้ายที่ไม่เหมือนกัน 2 ชิ้น -> หัก -1 คะแนนตามกติกา!
+                    playSoundEffect('wrong');
+                    updateScore(-1);
+                    showToast("❌ ภาพไม่เหมือนกัน! (-1 คะแนน)");
+                    selectedTile = clickedTile; // เปลี่ยนตัวเลือกเป็นใบล่าสุด
+                }
+            }
+        }
+
+        canvas.addEventListener('mousedown', (e) => {
+            if (e.button === 0) handleCanvasPointerDown(e); // คลิกเมาส์ซ้ายเท่านั้น
+        });
+        canvas.addEventListener('touchstart', handleCanvasPointerDown, { passive: false });
+
+        // =========================================================================
+        // 8. ระบบคำถามวันพ่อ & รัชกาลที่ 9 (เฉลยค้างไว้จนกว่าจะคลิกซ้ายตรงไหนก็ได้)
+        // =========================================================================
+        function openQuizModal(matchedType) {
+            isPaused = true;
+            isWaitingForClickAfterExplain = false;
+
+            // สุ่มคำถามที่ยังไม่เคยออก
+            if (usedQuestionIndices.length >= QUESTIONS_BANK.length) {
+                usedQuestionIndices = [];
+            }
+            let qIdx;
+            do {
+                qIdx = Math.floor(Math.random() * QUESTIONS_BANK.length);
+            } while (usedQuestionIndices.includes(qIdx));
+            usedQuestionIndices.push(qIdx);
+
+            const qData = QUESTIONS_BANK[qIdx];
+
+            document.getElementById('modalQNum').innerText = questionsAnswered + 1;
+            document.getElementById('matchedPairPreview').innerText = `${matchedType.emoji} ${matchedType.name}`;
+            document.getElementById('questionText').innerText = qData.q;
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            const expBox = document.getElementById('explanationBox');
+            expBox.classList.add('hidden');
+
+            qData.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left px-4 py-3 rounded-2xl bg-white hover:bg-amber-50 border-2 border-slate-200 hover:border-amber-400 font-semibold text-slate-800 text-sm sm:text-base transition shadow-sm cursor-pointer";
+                btn.innerText = optText;
+                btn.onclick = (ev) => {
+                    ev.stopPropagation(); // ป้องกันไม่ให้ไปทริกเกอร์คลิกปิดทันที
+                    handleAnswerSelect(idx, qData, btn);
+                };
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('quizModal').classList.remove('hidden');
+        }
+
+        function handleAnswerSelect(selectedIndex, qData, clickedBtn) {
+            if (isWaitingForClickAfterExplain) return; // ป้องกันกดซ้ำหลังตอบแล้ว
+
+            const isCorrect = (selectedIndex === qData.correctIndex);
+            const allBtns = document.getElementById('optionsContainer').querySelectorAll('button');
+
+            // ปิดการกดปุ่มตัวเลือกทั้งหมด และไฮไลต์สีคำตอบที่ถูก/ผิด
+            allBtns.forEach((b, idx) => {
+                b.disabled = true;
+                b.classList.remove('hover:bg-amber-50', 'hover:border-amber-400');
+                if (idx === qData.correctIndex) {
+                    b.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'font-bold');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    b.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+                } else {
+                    b.classList.add('opacity-60');
+                }
+            });
+
+            // คำนวณคะแนน (+5 หรือ -5)
+            const expBox = document.getElementById('explanationBox');
+            const resIcon = document.getElementById('resultIcon');
+            const resTitle = document.getElementById('resultTitle');
+
+            if (isCorrect) {
+                playSoundEffect('win');
+                updateScore(5);
+                expBox.className = "mt-5 p-4 rounded-2xl border-2 bg-emerald-50/95 border-emerald-400 transition-all";
+                resIcon.innerText = "🎉";
+                resTitle.innerText = "ถูกต้องครับ! (+5 คะแนน)";
+                resTitle.className = "text-lg sm:text-xl font-extrabold text-emerald-700";
+            } else {
+                playSoundEffect('wrong');
+                updateScore(-5);
+                expBox.className = "mt-5 p-4 rounded-2xl border-2 bg-rose-50/95 border-rose-400 transition-all";
+                resIcon.innerText = "💡";
+                resTitle.innerText = `ยังไม่ถูกครับ (-5 คะแนน) • เฉลยคือ: ${qData.options[qData.correctIndex]}`;
+                resTitle.className = "text-base sm:text-lg font-extrabold text-rose-700";
+            }
+
+            document.getElementById('explanationText').innerText = qData.explanation;
+            expBox.classList.remove('hidden');
+
+            // ตั้งสถานะค้างหน้าเฉลยไว้ จนกว่าผู้เล่นจะคลิกเมาส์ซ้ายอีกครั่งตรงไหนก็ได้!
+            setTimeout(() => {
+                isWaitingForClickAfterExplain = true;
+            }, 150);
+        }
+
+        // ดักจับการคลิกเมาส์ซ้าย (หรือแตะหน้าจอ) ตรงไหนก็ได้ เมื่อหน้าเฉลยกำลังค้างอยู่
+        window.addEventListener('mousedown', (e) => {
+            if (e.button === 0 && isWaitingForClickAfterExplain) {
+                proceedAfterExplanation();
+            }
+        });
+        window.addEventListener('touchstart', (e) => {
+            if (isWaitingForClickAfterExplain) {
+                proceedAfterExplanation();
+            }
+        });
+
+        function proceedAfterExplanation() {
+            isWaitingForClickAfterExplain = false;
+            document.getElementById('quizModal').classList.add('hidden');
+
+            // ทำลายแผ่นป้ายที่จับคู่สำเร็จออกจากกระดาน
+            if (pendingMatchedPair) {
+                pendingMatchedPair[0].removed = true;
+                pendingMatchedPair[1].removed = true;
+                pendingMatchedPair = null;
+            }
+
+            questionsAnswered++;
+            document.getElementById('questionCountDisplay').innerText = questionsAnswered;
+
+            isPaused = false;
+
+            // ตรวจสอบเงื่อนไขชนะ: ตอบครบ 10 ข้อ หรือ เคลียร์กระดานหมด!
+            const remainingTiles = tiles.filter(t => !t.removed);
+            if (questionsAnswered >= TARGET_QUESTIONS || remainingTiles.length === 0) {
+                endGame(true);
+                return;
+            }
+
+            // ถ้ายังมีไพ่เหลือแต่ไม่มีคู่เปิดโล่งเลย ให้สลับอัตโนมัติ
+            if (findAvailablePairs().length === 0) {
+                showToast("🔄 ไพ่บนกระดานตัน ระบบกำลังสลับตำแหน่งให้อัตโนมัติ...");
+                setTimeout(() => shuffleBoard(false), 800);
+            }
+        }
+
+        // =========================================================================
+        // 9. ตัวช่วยบนหน้าจอ (Hint หลอดไฟ & Shuffle ลูกศรไขว้) และหลอดเวลา 3 ดาว
+        // =========================================================================
+        function useHint() {
+            if (isPaused) return;
+            const pairs = findAvailablePairs();
+            if (pairs.length > 0) {
+                hintPair = pairs[0];
+                selectedTile = null;
+                playSoundEffect('select');
+                showToast(`💡 ใบ้ให้: ลองจับคู่ "${hintPair[0].type.name}" ที่กระพริบอยู่!`);
+            } else {
+                showToast("⚠️ ไม่พบคู่ที่เปิดโล่ง กดปุ่ม 'สลับ' ด้านซ้ายได้เลย!");
+            }
+        }
+
+        function shuffleBoard(manual = true) {
+            if (isPaused) return;
+            const activeTiles = tiles.filter(t => !t.removed);
+            if (activeTiles.length < 2) return;
+
+            // ดึงชนิดไพ่ที่เหลือมาสลับใหม่
+            const typesPool = activeTiles.map(t => t.type);
+            let attempts = 0;
+            do {
+                for (let i = typesPool.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [typesPool[i], typesPool[j]] = [typesPool[j], typesPool[i]];
+                }
+                activeTiles.forEach((t, idx) => {
+                    t.type = typesPool[idx];
+                });
+                attempts++;
+            } while (findAvailablePairs().length === 0 && attempts < 20);
+
+            selectedTile = null;
+            hintPair = [];
+            if (manual) {
+                playSoundEffect('select');
+                showToast("🔀 สลับตำแหน่งแผ่นป้ายเรียบร้อยแล้ว!");
+            }
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = maxTime;
+            updateTimeUI();
+
+            timerInterval = setInterval(() => {
+                if (isPaused) return;
+                timeLeft--;
+                updateTimeUI();
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    endGame(false);
+                }
+            }, 1000);
+        }
+
+        function updateTimeUI() {
+            const pct = Math.max(0, (timeLeft / maxTime) * 100);
+            const bar = document.getElementById('timeBarFill');
+            bar.style.height = `${pct}%`;
+            document.getElementById('timeText').innerText = `${timeLeft}s`;
+
+            // อัปเดตสถานะดาว 3 ดวงตามเวลาที่เหลือ
+            const star3 = document.getElementById('star3');
+            const star2 = document.getElementById('star2');
+            const star1 = document.getElementById('star1');
+
+            star3.style.opacity = pct > 60 ? "1" : "0.25";
+            star2.style.opacity = pct > 25 ? "1" : "0.25";
+            star1.style.opacity = pct > 0 ? "1" : "0.25";
+        }
+
+        function updateScore(delta) {
+            score = Math.max(0, score + delta); // ไม่ให้คะแนนติดลบต่ำกว่า 0 เพื่อความสวยงาม
+            document.getElementById('scoreDisplay').innerText = score;
+        }
+
+        let toastTimeout = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toastMsg');
+            toast.firstElementChild.innerText = msg;
+            toast.classList.remove('opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2600);
+        }
+
+        // =========================================================================
+        // 10. เริ่มเกม & จบเกม
+        // =========================================================================
+        async function startGame() {
+            // เริ่มเสียงดนตรีอัตโนมัติเมื่อผู้เล่นกดปุ่มเริ่มเกม
+            if (!isMusicPlaying) {
+                await toggleMusic();
+            }
+
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.remove('hidden');
+            document.getElementById('endModal').classList.add('hidden');
+
+            score = 0;
+            questionsAnswered = 0;
+            usedQuestionIndices = [];
+            selectedTile = null;
+            hintPair = [];
+            isPaused = false;
+            isWaitingForClickAfterExplain = false;
+
+            document.getElementById('scoreDisplay').innerText = score;
+            document.getElementById('questionCountDisplay').innerText = questionsAnswered;
+
+            resizeCanvas();
+            generateBoardLayout();
+            startTimer();
+        }
+
+        function endGame(isWin) {
+            isPaused = true;
+            clearInterval(timerInterval);
+
+            const pct = (timeLeft / maxTime) * 100;
+            let starsEarned = "⭐";
+            if (isWin) {
+                playSoundEffect('win');
+                if (pct > 60) starsEarned = "⭐⭐⭐";
+                else if (pct > 25) starsEarned = "⭐⭐";
+                else starsEarned = "⭐";
+            } else {
+                playSoundEffect('wrong');
+                starsEarned = "💫";
+            }
+
+            document.getElementById('endStars').innerText = starsEarned;
+            document.getElementById('endTitle').innerText = isWin ? "ยินดีด้วย! คุณชนะแล้ว" : "หมดเวลาการแข่งขัน";
+            document.getElementById('endSubtitle').innerText = isWin
+                ? "คุณตอบคำถามวันพ่อแห่งชาติและรัชกาลที่ 9 สำเร็จครบถ้วน!"
+                : "ลองใหม่อีกครั้งเพื่อสะสมความรู้และคว้า 3 ดาวกันเถอะ";
+
+            document.getElementById('finalScore').innerText = score;
+            document.getElementById('finalQuestions').innerText = `${questionsAnswered}/${TARGET_QUESTIONS}`;
+            document.getElementById('endModal').classList.remove('hidden');
+        }
+
+        function restartGame() {
+            startGame();
+        }
+
+        // ปรับขนาด Canvas อัตโนมัติเมื่อหมุนหน้าจอหรือย่อขยายเบราว์เซอร์
+        window.addEventListener('resize', () => {
+            if (!document.getElementById('gameScreen').classList.contains('hidden')) {
+                resizeCanvas();
+            }
+        });
+
+        window.onload = () => {
+            resizeCanvas();
+            requestAnimationFrame(renderLoop);
+        };
+    </script>
+</body>
+</html>
